@@ -129,8 +129,3 @@ This project highlights distributed systems design, scalable backend architectur
 
 - Sai Koushik Chowdary Thati
 
----
-
-## License
-
-MIT License
