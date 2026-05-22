@@ -100,33 +100,6 @@ StoriX/
 
 ---
 
-## Installation
-
-### Clone Repository
-
-```bash
-git clone https://github.com/Koushik-aii/StoriX.git
-cd StoriX
-```
-
-### Backend Setup
-
-```bash
-cd backend
-npm install
-npm run dev
-```
-
-### Frontend Setup
-
-```bash
-cd frontend
-npm install
-npm run dev
-```
-
----
-
 ## Future Enhancements
 
 - Chunk-level deduplication
