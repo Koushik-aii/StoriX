@@ -1,81 +1,71 @@
 # StoriX
-### Distributed File Management System for Intelligent, Secure, and Scalable Storage
 
-StoriX is a modern distributed file management platform designed to provide secure, scalable, and efficient file storage across multiple nodes. It enables users to upload, organize, retrieve, and share files while ensuring reliability through distributed architecture principles.
+### Secure File Management Platform
 
-Built as a system-design focused project, StoriX demonstrates concepts relevant to large-scale backend engineering such as distributed storage, metadata management, replication, authentication, fault tolerance, and scalable API design.
+StoriX is a backend-focused file management platform being built to provide secure storage, organization, retrieval, and controlled sharing of digital assets through a clean dashboard experience.
+
+The project focuses on solving common file management challenges such as unorganized storage, inefficient retrieval, lack of secure access control, and difficulty managing growing digital content.
+
+StoriX is designed with scalable application architecture in mind, emphasizing modular backend services, structured file handling workflows, metadata organization, and secure API-driven communication.
 
 ---
 
 ## Features
 
-- Distributed file storage across multiple nodes
-- File upload, download, delete, and version management
-- Folder organization and hierarchical file system
-- Metadata indexing for fast retrieval
-- Secure user authentication and authorization
-- File sharing with permission-based access
-- Replication for fault tolerance
-- Storage usage analytics dashboard
-- Search functionality for files and folders
-- Activity logs and audit trails
+StoriX enables users to:
+
+- Upload and securely store files
+- Download and retrieve stored files efficiently
+- Organize content using folder-based management
+- Search files through metadata-driven lookup
+- Share files with controlled access permissions
+- Monitor storage usage and file activity
+- Manage file lifecycle operations including upload, retrieval, organization, and deletion
 
 ---
 
 ## Tech Stack
 
-### Frontend
+**Frontend**
 - React.js
+- Redux Toolkit
 - Tailwind CSS
+
+**Backend**
+- NestJS
 - TypeScript
+- REST APIs
+- Multer
 
-### Backend
-- Node.js
-- Express.js / NestJS
-
-### Database
+**Database**
 - PostgreSQL
-- Redis
 
-### Distributed Systems / Infrastructure
-- Docker
-- MinIO / Local Storage Nodes
-- NGINX
-- Message Queue (RabbitMQ / Kafka)
-
-### Authentication
-- JWT
-- Role-Based Access Control
+**Tools**
+- Swagger
+- Git/GitHub
 
 ---
 
-## System Architecture
+## Architecture
 
-StoriX follows a distributed architecture where:
+StoriX follows a modular client-server architecture.
 
-- Clients interact through a frontend dashboard
-- API Gateway handles requests
-- Authentication Service validates users
-- Metadata Service manages file information
-- Storage Nodes store file chunks
-- Replication Service ensures redundancy
-- Search Service enables fast discovery
-- Monitoring Service tracks system health
+The frontend dashboard provides an interface for user interactions such as file uploads, browsing stored content, searching files, and managing access.
 
----
+The backend handles business logic including:
 
-## Core Modules
+- authentication and authorization
+- secure file handling
+- metadata management
+- storage operations
+- permission validation
+- API request processing
 
-- User Management
-- Authentication & Authorization
-- File Upload Service
-- Chunking & Distribution Engine
-- Metadata Manager
-- Replication Manager
-- File Retrieval Engine
-- Sharing & Permissions
-- Activity Logging
-- Monitoring Dashboard
+PostgreSQL is used for structured storage of user records, file metadata, access permissions, and organizational data.
+
+Multer manages secure file upload handling within backend workflows.
+
+Redux Toolkit supports frontend state management for responsive user interactions.
 
 ---
 
@@ -85,47 +75,28 @@ StoriX follows a distributed architecture where:
 StoriX/
 │
 ├── frontend/
-├── backend/
-├── services/
-│   ├── auth-service/
-│   ├── metadata-service/
-│   ├── storage-service/
-│   ├── replication-service/
-│   └── search-service/
+│   ├── components/
+│   ├── pages/
+│   ├── redux/
+│   └── services/
 │
-├── docker/
-├── docs/
+├── backend/
+│   ├── modules/
+│   ├── controllers/
+│   ├── services/
+│   ├── dto/
+│   └── guards/
+│
 └── README.md
 ```
 
 ---
 
-## Future Enhancements
+## Use Case
 
-- Chunk-level deduplication
-- End-to-end encryption
-- Real-time collaborative file editing
-- CDN integration
-- AI-powered smart file categorization
-- File summarization and semantic search
-- Auto backup recovery
+A user can upload important documents, organize them into folders, quickly search and retrieve them when needed, and securely share access with authorized users.
+
+This makes StoriX useful as a centralized digital asset management platform for personal or organizational workflows.
 
 ---
-
-## Why StoriX?
-
-StoriX is designed to simulate engineering concepts used in systems like:
-
-- Google Drive
-- Dropbox
-- AWS S3
-- OneDrive
-
-This project highlights distributed systems design, scalable backend architecture, storage engineering, and secure file management.
-
----
-
-## Contributors
-
-- Sai Koushik Chowdary Thati
 
