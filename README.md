@@ -1,102 +1,83 @@
 # StoriX
 
-### Secure File Management Platform
-
-StoriX is a backend-focused file management platform being built to provide secure storage, organization, retrieval, and controlled sharing of digital assets through a clean dashboard experience.
-
-The project focuses on solving common file management challenges such as unorganized storage, inefficient retrieval, lack of secure access control, and difficulty managing growing digital content.
-
-StoriX is designed with scalable application architecture in mind, emphasizing modular backend services, structured file handling workflows, metadata organization, and secure API-driven communication.
-
----
-
-## Features
-
-StoriX enables users to:
-
-- Upload and securely store files
-- Download and retrieve stored files efficiently
-- Organize content using folder-based management
-- Search files through metadata-driven lookup
-- Share files with controlled access permissions
-- Monitor storage usage and file activity
-- Manage file lifecycle operations including upload, retrieval, organization, and deletion
+An intelligent file management platform with chunked uploads, resumable transfers, deduplication, and centralized digital asset organization.
 
 ---
 
 ## Tech Stack
 
-**Frontend**
-- React.js
-- Redux Toolkit
-- Tailwind CSS
+| Layer | Technology |
+|---|---|
+| Frontend | React.js, Redux Toolkit, Tailwind CSS |
+| Backend | NestJS, TypeScript |
+| Database | PostgreSQL |
+| Cache | Redis |
+| API Docs | Swagger |
 
-**Backend**
-- NestJS
-- TypeScript
-- REST APIs
-- Multer
+---
 
-**Database**
-- PostgreSQL
+## Features
 
-**Tools**
-- Swagger
-- Git/GitHub
+- **Chunked Uploads** — Large files split into chunks for reliable, resumable transfers
+- **Resumable Transfers** — Upload state persisted in Redis; resume interrupted uploads without restarting
+- **File Deduplication** — SHA-256 content hashing prevents redundant storage of identical files
+- **Metadata-Driven Search** — Filter and search files by name, type, size, and date
+- **Access-Controlled Sharing** — Role-based permissions (owner / editor / viewer) per file and folder
+- **Version-Aware Lifecycle** — File versioning with history tracking and restore support
+- **Storage Analytics** — Per-user storage usage breakdown and quota tracking
+- **Folder Hierarchy** — Nested folder structure with full tree navigation
 
 ---
 
 ## Architecture
 
-StoriX follows a modular client-server architecture.
-
-The frontend dashboard provides an interface for user interactions such as file uploads, browsing stored content, searching files, and managing access.
-
-The backend handles business logic including:
-
-- authentication and authorization
-- secure file handling
-- metadata management
-- storage operations
-- permission validation
-- API request processing
-
-PostgreSQL is used for structured storage of user records, file metadata, access permissions, and organizational data.
-
-Multer manages secure file upload handling within backend workflows.
-
-Redux Toolkit supports frontend state management for responsive user interactions.
+```
+Client (React + Redux Toolkit)
+        ↓
+  NestJS REST API
+        ↓               ↓
+  PostgreSQL          Redis
+  (metadata,        (upload session
+   folders,          state, dedup
+   users, ACL)       hash cache)
+```
 
 ---
 
 ## Project Structure
 
-```bash
-StoriX/
-│
-├── frontend/
-│   ├── components/
-│   ├── pages/
-│   ├── redux/
-│   └── services/
-│
-├── backend/
-│   ├── modules/
-│   ├── controllers/
-│   ├── services/
-│   ├── dto/
-│   └── guards/
-│
+```
+storix/
+├── client/                   # React frontend
+│   ├── src/
+│   │   ├── components/       # UI components
+│   │   ├── store/            # Redux Toolkit slices
+│   │   ├── pages/            # Route-level pages
+│   │   └── services/         # API calls
+├── server/                   # NestJS backend
+│   ├── src/
+│   │   ├── auth/             # JWT auth module
+│   │   ├── files/            # Upload, chunking, dedup
+│   │   ├── folders/          # Folder tree management
+│   │   ├── sharing/          # RBAC + shareable links
+│   │   ├── versions/         # File versioning
+│   │   └── analytics/        # Storage stats
+├── docker-compose.yml
 └── README.md
 ```
 
----
-
-## Use Case
-
-A user can upload important documents, organize them into folders, quickly search and retrieve them when needed, and securely share access with authorized users.
-
-This makes StoriX useful as a centralized digital asset management platform for personal or organizational workflows.
 
 ---
 
+## Key Design Decisions
+
+**Chunked Upload Flow**
+Files are split client-side into 5MB chunks. Each chunk is uploaded independently with an index and upload session ID. The server tracks received chunks in Redis and reassembles the file once all chunks arrive, verifying integrity via SHA-256.
+
+**Deduplication**
+Before storing, the server computes a SHA-256 hash of the file content. If the hash already exists in the database, the file blob is not stored again — only a new metadata record pointing to the existing blob is created.
+
+**RBAC**
+Each file and folder has an ACL table entry mapping users to roles (`owner`, `editor`, `viewer`). Shareable links generate signed tokens with embedded permissions and optional expiry.
+
+---
